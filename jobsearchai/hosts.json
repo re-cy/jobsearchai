@@ -1,0 +1,7 @@
+{
+  "about": "Brief 90 (b): the hosts an agent's shell may reach, by kind, in one place. The sandbox refuses every other host (sandbox.network.allowedDomains, strictAllowlist). Since REN-412 (d) the watchlist phase's hosts follow the career-page watchlist (jobsearchai.sourcelists.watchlist_hosts): each company's are the hosts of the http(s) addresses its Method names, a removed company's leave unless another company's Method names them, an added or changed company's join; reassess and add get the same hosts and the posting's own host, added per run (since brief 97 no API, and since REN-641 for no kind); Check page and Check site (jobsearchai.check), a check of a career page or of an aggregator site, the typed page's host and the hosts that page names. The companies' hosts stood here until REN-412 (brief 90 (b): read from the phase logs of runs 9166 to 9204; briefs 100, 102 and REN-259 moved three companies); the hosts below are those of that list that no company's Method names, kept for the watchlist phase (job-boards.eu.greenhouse.io since REN-259, an old career page). REN-586 (d): the two hosts of one searcher's employers that stood here moved to the data folder's watchlist-places.json (its \"hosts\"), added to these by jobsearchai.sourcelists.unowned_hosts. Read at every spawn, so a change needs no restart.",
+  "watchlist-unowned": [
+    "job-boards.eu.greenhouse.io",
+    "api.ashbyhq.com"
+  ]
+}

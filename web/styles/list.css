@@ -1,0 +1,501 @@
+  /* list */
+
+  .list { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0 16px;
+    align-items: center;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--off);
+    border-radius: 10px;
+    background: var(--card);
+    transition: border-color 120ms ease;
+    cursor: pointer;
+    /* off screen: neither laid out nor painted, its room held at its last height */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 68px;
+  }
+  /* so nothing (the Previous link's list) is cut at its edge */
+  .entry[data-open] { content-visibility: visible; }
+  .list-more { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0 4px; font-size: 13px; color: var(--ink-2); }
+  .list-more[hidden], .list-more-line[hidden] { display: none; }
+  .list-more-line { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .list-more button {
+    font: inherit; font-size: 13px; padding: 6px 18px; cursor: pointer;
+    border: 1px solid var(--ctl-line); border-radius: var(--r-md); background: var(--card); color: var(--ink);
+  }
+  .list-more button:hover { background: var(--surface-2); }
+  .entry :is(input:not(.pick), textarea) { cursor: text; }
+  .leaving-line {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 9px 14px;
+    border: 1px solid var(--line); border-left: 4px solid var(--off); border-radius: var(--r-md); background: var(--card);
+    font-size: 13px; color: var(--ink);
+  }
+  .leaving-line .leaving-text { overflow-wrap: anywhere; }
+  .leaving-line button {
+    font: inherit; font-size: 12px; padding: 3px 12px; cursor: pointer;
+    border: 1px solid var(--ctl-line); border-radius: var(--r-md); background: var(--card); color: var(--ink);
+  }
+  .rename-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; flex: 1 1 auto; min-width: 0; white-space: normal; }
+  input.rename-input {
+    font: inherit; font-size: 14px; padding: 4px 8px; flex: 1 1 14ch; min-width: 10ch; max-width: 100%;
+    border: 1px solid var(--ctl-line); border-radius: var(--r-md); background: var(--card); color: var(--ink);
+  }
+  button.copy.rename-save { border-color: var(--iris); background: var(--iris); color: var(--on-accent); font-weight: 600; }
+  .rename-note { flex-basis: 100%; font-size: 12.5px; color: var(--danger); }
+  .rename-note:empty { display: none; }
+  .entry :is(label, .delbox, .saved, .prev-menu) { cursor: default; }
+
+  /* one long tag would widen its column: every child may shrink */
+  .entry > * { min-width: 0; }
+
+  .entry:hover { border-top-color: var(--ink-3); border-right-color: var(--ink-3); border-bottom-color: var(--ink-3); }
+
+  /* a verdict outside the four is grey, never a colour that claims a call */
+  .entry[data-verdict="pursue"] { border-left-color: var(--stripe-pursue); }
+  .entry[data-verdict="borderline"] { border-left-color: var(--stripe-borderline); }
+  .entry[data-verdict="skip"] { border-left-color: var(--stripe-skip); }
+
+  .entry[data-status="rejected"] .co,
+  .entry[data-status="dropped"] .co { color: var(--ink-3); }
+
+  /* the headline is a <button>, whose text cannot be selected */
+  .headcell { display: flex; align-items: flex-start; gap: 6px; min-width: 0; grid-row: 1 / span 2; padding-top: 14px; }
+  .headcell .headmain { flex: 1 1 auto; min-width: 0; }
+  .scored-line { margin-top: 2px; padding-left: 1.4em; font-size: 11px; color: var(--ink-3); overflow-wrap: anywhere; }
+  .dupmark { margin: -8px 0 12px 1.4em; font-size: 12px; color: var(--hold); overflow-wrap: anywhere; }
+  .dupmark a.jump, .saved a.jump { color: var(--iris); }
+  button.copy {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1;
+    flex: none;
+    padding: 3px 6px;
+    border: 1px solid var(--ctl-line);
+    border-radius: var(--r-sm);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button.copy:hover { border-color: var(--ink-2); }
+  button.copy[data-done="true"] { color: var(--go); border-color: var(--go); }
+
+  .nameline { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .headline {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: left;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  .disclose { display: inline-block; width: 1.1em; color: var(--ink-3); font-size: 12px; }
+
+  .co {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .role { color: var(--ink-2); font-size: 14px; }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 0 0 14px 1.4em;
+    cursor: pointer;
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  /* a longer tag is cut, its whole value in its title */
+  .tag {
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 0 5px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tag.reposted {
+    border-color: var(--iris-ink);
+    color: var(--iris-ink);
+    font-weight: 600;
+  }
+
+
+  .scores {
+    display: flex;
+    gap: 8px;
+    padding: 10px 0;
+    font-family: var(--mono);
+  }
+  .score-group { display: flex; gap: 8px; padding: 5px 8px 6px; border-radius: var(--r-md); background: var(--score-ground); }
+  .score-group.score-int { background: var(--int-ground); }
+  /* one unseen axis gives it the INT box's size at every width and scheme */
+  .score-group.open-role-tag { background: var(--iris-soft); color: var(--iris-ink); position: relative; }
+  .open-role-size { display: block; visibility: hidden; }
+  .open-role-words { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .open-role-words .axis-key { color: var(--iris-ink); }
+
+  .axis { width: 34px; text-align: center; }
+
+  .axis.int { width: 34px; }
+  .axis.int .axis-key, .axis.int .axis-val { color: var(--int); }
+  .axis.int .meter span, .axis.int[data-band] .meter span { background: var(--int); }
+
+  .axis-key {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+    display: block;
+  }
+
+  .axis-val {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .meter {
+    display: block;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .meter > span { display: block; height: 4px; background: var(--ink-3); }
+  .axis[data-band="high"] .meter span { background: var(--go); }
+  .axis[data-band="mid"] .meter span { background: var(--hold); }
+
+  .status-cell { position: relative; padding: 12px 0; }
+
+  .delete-cell { grid-column: 2 / -1; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; padding: 0 0 10px; }
+  .delbox { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; width: 176px; height: 24px; white-space: nowrap; overflow: hidden; }
+  .delbox button {
+    font: inherit; font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; line-height: 1.2;
+    padding: 2px 10px; border: 1px solid var(--ctl-line); border-radius: var(--r-md); background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  .delbox .del-btn:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
+  .delbox .del-yes { border-color: var(--danger); color: var(--danger); font-weight: 600; }
+  .delbox .del-yes:hover:not(:disabled) { background: var(--danger); color: var(--on-accent); }
+  .delbox .del-cancel:hover { border-color: var(--ink-3); color: var(--ink); }
+  .delbox button:disabled { opacity: 0.5; cursor: default; }
+  .del-ask { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--danger); }
+  .delete-cell .reassess-note:not(:empty) { margin-top: 4px; max-width: 260px; text-align: right; }
+
+  select.status {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 6px;
+    border: 1px solid var(--ctl-line);
+    border-radius: var(--r-md);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    max-width: 100%;
+  }
+
+
+  .detail {
+    grid-column: 1 / -1;
+    padding: 0 0 18px;
+    display: grid;
+    gap: 12px;
+    max-width: 78ch;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .detail p { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .detail p b { color: var(--ink); font-weight: 600; }
+
+  .detail .summary, .detail .why, .detail .gap, .detail .open-role { color: var(--ink); }
+
+  .detail .loss {
+    border-left: 2px solid var(--off);
+    padding-left: 12px;
+    font-size: 13px;
+  }
+
+  .detail .stage {
+    border-left: 2px solid var(--iris);
+    padding-left: 12px;
+    font-size: 13px;
+  }
+
+  .unfold {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--iris);
+    background: none;
+    border: 0;
+    padding: 4px 0 0;
+    cursor: pointer;
+  }
+
+  .unfold:hover { color: var(--ink); }
+
+  .detail-actions { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 5px; }
+  /* its room always there, so nothing moves */
+  .url-line .saved { flex: 0 0 auto; width: 3.6em; }
+  .url-line .saved[data-box] { flex-basis: 100%; width: auto; order: 1; }
+  .detail-stamps { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+
+  a.open {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--ctl-line);
+    border-radius: var(--r-md);
+    padding: 3px 11px;
+    background: var(--card);
+    white-space: nowrap;
+  }
+
+  a.open:hover { background: var(--surface-2); }
+
+  .note-head { display: flex; }
+  button.note-btn { border-color: var(--ctl-line); color: var(--ink); }
+  .notebox { display: grid; gap: 6px; }
+
+  button.reassess {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--ctl-line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: var(--r-md);
+    padding: 3px 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  button.reassess:hover { background: var(--surface-2); }
+  button.reassess:disabled { opacity: 0.55; cursor: default; }
+  /* the card's one filled purple button */
+  button.reassess[data-reassess-for] { border-color: var(--iris); background: var(--iris); color: var(--on-accent); font-weight: 600; }
+  button.reassess[data-reassess-for]:hover:not(:disabled) { border-color: var(--iris-ink); background: var(--iris-ink); }
+
+  .reassess-note {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-3);
+  }
+
+  .reassess-note[data-tone="ok"] { color: var(--go); }
+  .reassess-note[data-tone="warn"] { color: var(--hold); }
+
+  .stamp {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+
+  textarea.note {
+    font: inherit;
+    font-size: 13px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 54px;
+    resize: vertical;
+    padding: 8px 10px;
+    border: 1px solid var(--ctl-line);
+    border-radius: var(--r-md);
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .note-entry { display: grid; gap: 6px; min-width: 0; }
+
+  .note-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .url-line { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; min-width: 0; }
+  .url-line input.url-input { flex: 1 1 240px; }
+  .prevlink { position: relative; display: inline-flex; flex: none; }
+  @media (max-width: 720px) {
+    .url-line { flex-wrap: wrap; }
+    .url-line input.url-input { flex: 1 1 100%; }
+  }
+  .prevlink button {
+    font: inherit; font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; white-space: nowrap;
+    border: 1px solid var(--ctl-line); background: var(--card); color: var(--ink); cursor: pointer; padding: 3px 9px;
+  }
+  .prevlink .prev-main { border-radius: var(--r-md) 0 0 var(--r-md); }
+  /* at least 24 by 24 px (WCAG 2.5.8) */
+  .prevlink .prev-arrow { border-radius: 0 var(--r-md) var(--r-md) 0; border-left-width: 0; padding: 3px 7px; min-width: 24px; min-height: 24px; }
+  .prevlink button:hover { background: var(--surface-2); }
+  .prevlink button[aria-disabled="true"] { opacity: 0.45; cursor: default; background: var(--surface); }
+  .prev-menu {
+    position: absolute; right: 0; top: calc(100% + 4px); z-index: 6; min-width: 190px; padding: 4px 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+  .prev-menu button {
+    display: block; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 5px 12px;
+    color: var(--ink);
+  }
+  .prev-menu button:hover, .prev-menu button:focus { background: var(--iris-soft); }
+  .prev-menu button[aria-disabled="true"] { opacity: 1; color: var(--ink-3); }
+
+  input.url-input {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--ctl-line);
+    border-radius: var(--r-md);
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  input.url-input::placeholder { color: var(--placeholder); font-family: var(--sans); }
+
+  .saved {
+    display: block;
+    min-height: 16px;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--go);
+  }
+
+  /* flagged until it lands: bad news does not clear itself */
+  .saved[data-tone="warn"] { color: var(--hold); }
+  /* an amber box under its field, its sentence whole; the field's border amber */
+  .saved[data-box] {
+    white-space: normal;
+    overflow: visible;
+    min-height: 0;
+    line-height: 1.45;
+    margin: 4px 0 2px;
+    padding: 6px 10px 8px 10px;
+    border: 1px solid var(--hold);
+    border-left-width: 4px;
+    border-radius: 6px;
+    background: var(--hold-soft);
+    color: var(--hold);
+    font-family: var(--sans);
+    font-size: 12.5px;
+  }
+  /* so the box never widens the entry's auto column */
+  .status-cell .saved[data-box] { position: static; margin-top: 6px; width: 0; min-width: 100%; box-sizing: border-box; }
+  .flagbox-text { display: block; overflow-wrap: anywhere; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .flagbox-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  input.url-input[data-unsaved], textarea.note[data-unsaved], select.status[data-unsaved] { border-color: var(--hold); }
+  button.flagbtn {
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--ctl-line);
+    background: var(--card);
+    color: var(--iris);
+    border-radius: var(--r-md);
+    padding: 3px 11px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  button.flagbtn:hover { background: var(--iris-soft); }
+  button.flagbtn.back { border-color: var(--hold); color: var(--hold); }
+  button.flagbtn.back:hover { background: var(--hold-soft); }
+  /* 3:1 and more on its ground in both themes */
+  .saved[data-box] button.flagbtn { border-color: var(--hold); }
+  /* out of the flow, so no entry grows for it */
+  .status-cell .saved { position: absolute; left: 0; right: 0; top: calc(100% - 12px); }
+
+
+  .state {
+    padding: 48px 0;
+    color: var(--ink-2);
+    max-width: 52ch;
+  }
+
+  .state h2 {
+    font-family: var(--display);
+    font-size: 18px;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .state p { margin: 0; font-size: 14px; }
+
+  footer {
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  @media (max-width: 720px) {
+    .run-note { text-align: left; max-width: none; }
+    .entry { grid-template-columns: minmax(0, 1fr); }
+    .headcell { grid-row: auto; }
+    .scores, .status-cell, .delete-cell { grid-column: 1; padding-top: 0; }
+    .delete-cell { justify-self: start; align-items: flex-start; }
+    .searchbox { flex: 1 1 100%; min-width: 0; max-width: none; }
+    .toolbar-count { margin-left: 0; }
+    .scores { padding-bottom: 8px; flex-wrap: wrap; }
+    /* one column here: the open-role tag follows the scores */
+    .scores .open-role-tag { order: 1; }
+    .entry { contain-intrinsic-size: auto 254px; }     /* the model line, and a dropped card's stamps in the New view */
+    .status-cell { padding-bottom: 14px; }
+    .meta { padding-bottom: 8px; }
+    .dupmark { margin-top: 0; }
+    .detail { grid-column: 1; }
+    .toolbar { position: static; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }

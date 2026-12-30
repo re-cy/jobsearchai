@@ -1,0 +1,10 @@
+{
+  "name": "jobsearchai-lint",
+  "private": true,
+  "description": "ESLint for bin/health.py's findings on the page's script (REN-343). Installed with `npm ci --ignore-scripts`; the page itself needs no package and nothing of Node to be served.",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "globals": "17.14.0"
+  }
+}

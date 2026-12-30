@@ -1,0 +1,79 @@
+# Run logs and server logs: noisy, large, and recoverable from nothing.
+logs/
+
+# The shared secret never goes in git.
+.secret
+
+# The ntfy topic is a bearer capability: anyone who knows it can read and
+# publish to it. It must not go in git, and it must not go in meta either --
+# meta lives in joblist.db, which IS tracked.
+.notify.json
+
+# REN-365 (a), REN-368 (g): the Anthropic API key's file. It lies in the machine's own folder (as the two above since
+# REN-296), never here; the name is ignored all the same, so that one put here by hand is never committed.
+.anthropic-key
+
+# SQLite sidecars. joblist.db itself IS committed, for exact recovery (board.db, its name until 2026-11-07,
+# the server renames at its start, REN-255).
+joblist.db-wal
+joblist.db-shm
+board.db-wal
+board.db-shm
+
+# Brief 110 (a): the server's own machine state (the push record, the start counter, the
+# scheduler's slots, the push dedup records, ...) beside joblist.db, never in git: a restore
+# starts with empty machine state, which is right.
+machine.db
+machine.db-wal
+machine.db-shm
+
+# Brief 110 (b): a dump is written to <id>.json.tmp and moved into place; a .tmp a kill left is
+# never committed (the server removes it at its next start).
+docs/joblist/entries/*.tmp
+
+# Orphaned SQLite shared-memory files. The filesystem renames a deleted-but-open
+# file to .fuse_hidden*, which the joblist.db-shm rule above does not match.
+.fuse_hidden*
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Run-scoped scratch: candidate payloads between phases. Kept on failure so a
+# failed run can be inspected; never in git, and never in joblist.db.
+# REN-296 (a): .secret and .notify.json, named further up, lie in the machine's own folder since 2026-11-12
+# (~/.config/jobsearchai/; jobsearchai.paths.config_dir) and no longer here; both names stay ignored, so that one put back
+# by hand or by an old copy of the code is never committed.
+# REN-295 (a): all of runs/ but the sweep archive, runs/archive/<run id>/, which is committed and pushed after
+# each sweep in a commit of its own, through the guard in jobsearchai/gitsync.py (no file that holds the dashboard's
+# secret, the ntfy topic or the Anthropic API key). `runs/*`, not `runs/`: git does not look into a folder that is
+# ignored as a whole.
+runs/*
+!runs/archive/
+
+# Brief 30: a finished CV carries the contact block. Never in this repository.
+*.docx
+*.pdf
+demo/site/
+
+# REN-285: the Python environment for bin/review.py page (Playwright alone); made on each machine, never committed
+.venv/
+
+# REN-343: ESLint for bin/health.py (package.json, package-lock.json); installed with `npm ci --ignore-scripts`, never committed
+node_modules/
+
+# REN-485 (a): the local trial runs' Ollama, started by the server: the id of the process it started (its log lies in logs/,
+# ignored above)
+state/ollama-trial.pid
+# REN-570: the history lives in the data folder since then, never here
+/joblist.db
+/docs/joblist/entries
+/docs/joblist/api-month.json
+/docs/hunt
+/docs/assessments
+/runs/archive
+/state
+# REN-570: end
+# REN-571: the CV sources live in the data folder since then, never here
+/docs/master-profile.md
+/docs/tailoring-notes.md

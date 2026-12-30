@@ -1,0 +1,349 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Job Search AI</title>
+<style>
+<!-- part: styles/base.css -->
+<!-- part: styles/band.css -->
+<!-- part: styles/toolbar.css -->
+<!-- part: styles/list.css -->
+<!-- part: styles/settings.css -->
+</style>
+</head><body>
+
+<!-- the band: the title, "Add roles", "Status", the tabs -->
+<div class="band" id="band">
+<div class="band-in">
+  <header class="masthead">
+    <div class="masthead-title">
+      <h1>Job Search AI</h1>
+      <p class="masthead-line">Find better job ads with less effort</p>
+    </div>
+    <!-- REN-577 (c): while a first start runs, the band holds the title and this word and nothing else -->
+    <span class="masthead-setup" id="masthead-setup" hidden>Setup</span>
+  </header>
+
+  <section class="pane pane-add" id="addpane" aria-labelledby="addpane-title">
+    <h2 class="pane-title" id="addpane-title">Add roles</h2>
+    <div class="addline">
+      <!-- #run turns into Stop while a sweep runs; the arrow is disabled meanwhile -->
+      <div class="run-split">
+        <button class="run" id="run" data-armed="false" data-mode="idle"
+                title="Fires the sweep now. Needs this Mac awake: a run without the browser stops rather than sweeping partially.">Run sweep now</button>
+        <button class="run run-more" id="run-more" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="partial-drop"
+                aria-label="More sweep options" title="More sweep options">▾</button>
+        <div class="run-drop" id="partial-drop" role="dialog" aria-label="Partial sweep" hidden>
+          <div class="runstate-head"><span class="runstate-label">Partial sweep</span><span class="runstate-meta">preflight, the ticked sources, then filter, score and write</span></div>
+          <!-- drawn from the server's source phases (partialBoxesHtml) -->
+          <button class="run add" id="partial-start" type="button" disabled>Start partial sweep</button>
+          <div class="partial-msg" id="partial-msg"></div>
+          <div class="run-drop-note">Needs Chrome running with the extension connected. A run without the browser stops instead of sweeping partially.</div>
+        </div>
+      </div>
+      <span class="addline-or">or</span>
+      <!-- novalidate: the page says what is wrong in English, not in the computer's language -->
+      <form class="addbar" id="addbar" autocomplete="off" novalidate>
+        <input id="add-url" type="url" inputmode="url" placeholder="Paste a posting's link to add it to the job list" aria-label="Posting link to add">
+        <button class="run add" id="add" type="submit" title="Reads the posting, runs the hard filters and the scoring, and puts it on the job list as shortlisted. A link or a role already on the job list is refused, never reassessed.">Add job</button>
+      </form>
+    </div>
+    <span class="run-note" id="setup-band" hidden></span>
+    <span class="run-note" id="add-note"></span>
+    <div class="runstate" id="addnote" data-state="failed" hidden></div>
+  </section>
+
+  <!-- "Status": its Stop stops a run that is no sweep; #run stops a sweep -->
+  <section class="runstate runarea pane" id="runnow" data-state="idle" aria-labelledby="statuspane-title">
+    <h2 class="pane-title" id="statuspane-title">Status</h2>
+    <div class="runstate-head">
+      <span class="runstate-dot"></span>
+      <span class="runnow-line" id="runnow-line"></span>
+      <span class="run-stop-slot" id="runnow-stop"></span>
+    </div>
+    <span class="run-note" id="run-note"></span>
+    <div class="phasebar" id="phasebar" role="img" aria-label="" hidden></div>
+    <button class="runpanel-toggle" id="runnow-toggle" type="button" aria-expanded="false" aria-controls="runnow-details" hidden>Details</button>
+    <div id="runnow-details" hidden></div>
+    <div id="runnow-queue" hidden></div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button type="button" class="tab" id="tab-list" data-view="list" title="The roles Job Search AI found, to read and decide on">Job list</button>
+    <button type="button" class="tab" id="tab-search" data-view="search" title="What Job Search AI looks for, and where">Your search</button>
+    <button type="button" class="tab" id="tab-settings" data-view="settings" title="When sweeps start, and the model that judges the roles">Settings</button>
+    <button type="button" class="tab" id="tab-log" data-view="log" title="Every run, with its digest and the roles it did not add">Log</button>
+  </nav>
+</div>
+</div>
+
+<div class="wrap">
+  <!-- so no visible part of the page sits outside a landmark -->
+  <main id="main">
+  <!-- for a screen reader alone, with that view alone (routeView) -->
+  <h2 class="sr-only" id="list-title">Job list</h2>
+  <!-- on native Windows, where the phases' shell has no sandbox -->
+  <div class="stale" id="sandbox-notice" role="status" hidden>
+    <span id="sandbox-notice-text"></span>
+    <button type="button" class="chip" id="sandbox-notice-ok">Understood</button>
+  </div>
+  <div class="stale reload-bar" id="reload-bar" role="status" hidden>
+    <span>The dashboard was updated. Reload to use the new version.</span>
+    <button type="button" class="chip" id="reload-page">Reload</button>
+  </div>
+  <div class="stale" id="contact" hidden></div>
+  <div class="stale" id="unsaved" hidden></div>
+  <!-- the one live region a box's sentence is put in, once -->
+  <div class="sr-only" id="box-say" aria-live="polite"></div>
+  <div class="stale" id="evening-alert" role="status" hidden></div>
+  <div class="stale" id="alerts" hidden></div>
+  <div class="stale" id="draw-error" role="alert" hidden></div>
+  <div class="stale" id="notify-alert" hidden></div>
+  <div class="stale" id="profile-alert" hidden></div>
+  <div class="stale" id="stale" hidden></div>
+  <div class="stale" id="loop-stale" role="alert" hidden></div>
+
+  <!-- a searcher's first start as steps (scripts/setup.js, loaded when it is first shown, REN-577 (f)), while GET /api/setup says open: one step at a time, drawn whole into this one place -->
+  <section class="setup" id="setup" aria-labelledby="setup-title" hidden></section>
+  <!-- outside every part that is drawn again: the file chooser answers into it -->
+  <input type="file" id="cv-file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+
+  <!-- each a filter of exactly the entries it counts -->
+  <div class="tiles" id="readout" role="group" aria-label="Counts of the job list">
+    <button type="button" class="counter" data-counter="all" aria-pressed="false"><span class="counter-n" id="r-all">-</span> <span class="counter-k">All</span></button>
+    <span class="tile-divider" aria-hidden="true"></span>
+    <button type="button" class="counter" data-counter="new" aria-pressed="true"><span class="counter-n" id="r-new">-</span> <span class="counter-k">New</span></button>
+    <button type="button" class="counter" data-counter="pursue" aria-pressed="false"><span class="counter-n go" id="r-pursue">-</span> <span class="counter-k">New pursue</span></button>
+    <button type="button" class="counter" data-counter="borderline" aria-pressed="false"><span class="counter-n hold" id="r-hold">-</span> <span class="counter-k">New borderline</span></button>
+    <span class="tile-divider" aria-hidden="true"></span>
+    <button type="button" class="counter" data-counter="shortlisted" aria-pressed="false"><span class="counter-n" id="r-short">-</span> <span class="counter-k">Shortlisted</span></button>
+    <button type="button" class="counter" data-counter="inplay" aria-pressed="false"><span class="counter-n" id="r-applied">-</span> <span class="counter-k">In play</span></button>
+  </div>
+
+  <div class="toolbar">
+    <div class="searchbox">
+      <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input class="search" id="q" type="search" placeholder="Filter by company, source, city…" aria-label="Filter roles">
+      <button type="button" class="search-clear" id="q-clear" aria-label="Clear filter" title="Clear filter" hidden>×</button>
+    </div>
+    <label class="filter-pick">Verdict:
+      <select class="filter-select" id="f-verdict">
+        <option value="all" selected>All</option>
+        <option value="pursue">Pursue</option>
+        <option value="borderline">Borderline</option>
+        <option value="skip">Skip</option>
+      </select></label>
+    <label class="filter-pick">Status:
+      <select class="filter-select" id="f-status">
+        <option value="all">All</option>
+      </select></label>
+    <label class="filter-pick">Sort:
+      <select class="filter-select" id="sort">
+        <option value="found">Newest</option>
+        <option value="int">Best interview chance</option>
+        <option value="score">Best fit</option>
+      </select></label>
+    <button type="button" class="reset-link" id="f-reset" aria-disabled="true">Reset filters</button>
+    <span class="toolbar-count" id="shown-count"></span>
+  </div>
+
+  <div class="bulkhead">
+    <label class="pick-all"><input type="checkbox" id="sel-all"> <span id="sel-all-text">Select all shown</span></label>
+    <div class="bulk" id="bulk" hidden>
+      <span class="bulk-count" id="bulk-count"></span>
+      <span id="bulk-pick">
+        <select class="bulk-status" id="bulk-status" aria-label="Status for the selected entries"></select>
+        <button type="button" class="primary" id="bulk-apply">Apply</button>
+        <button type="button" id="bulk-clear">Clear selection</button>
+      </span>
+      <span id="bulk-confirm" hidden>
+        <span id="bulk-question"></span>
+        <button type="button" class="primary" id="bulk-yes">Confirm</button>
+        <button type="button" id="bulk-no">Cancel</button>
+      </span>
+    </div>
+    <span class="bulk-note" id="bulk-note" hidden></span>
+    <button type="button" class="bulk-undo" id="bulk-undo" hidden>Undo</button>
+  </div>
+
+  <section class="sources" id="search" aria-labelledby="tab-search" hidden>
+    <p class="view-lead">What Job Search AI looks for, and where. Every change counts from the next sweep.</p>
+    <section class="sources settings fold" id="what" aria-labelledby="what-title">
+      <h2 class="fold-head"><button type="button" class="fold-button" id="what-fold" aria-expanded="false" aria-controls="what-body" aria-labelledby="what-title" aria-describedby="what-tag what-sum"><span class="fold-top"><span class="fold-name" id="what-title">What you look for</span><span class="fold-tag" id="what-tag" hidden></span></span><span class="fold-sum" id="what-sum"></span></button></h2>
+      <div class="fold-body" id="what-body" hidden>
+        <h3 class="part-title"><label for="search-text">Describe what you look for</label></h3>
+        <p class="view-lead">Paste text or bullet points, your CV or a part of it, or your skills or your experience. Job Search AI suggests search terms from it.</p>
+        <textarea class="what-text" id="search-text" rows="7" maxlength="20000" placeholder="For example the roles you want, your skills, your experience, or your CV pasted in"></textarea>
+        <p class="what-note">The text stays on this computer, outside git. It goes to the model chosen in Settings only when you press Suggest search terms.</p>
+        <div class="what-acts">
+          <button type="button" id="search-suggest">Suggest search terms</button>
+          <button type="button" id="search-save">Save text</button>
+          <button type="button" id="search-clear">Clear text</button>
+          <span class="what-dirty" id="search-dirty" hidden>Not saved yet.</span>
+          <span class="reassess-note" id="search-msg" role="status"></span>
+        </div>
+        <div class="what-lists">
+          <div class="what-list">
+            <h3 class="part-title">Suggested search terms <span class="what-count" id="sug-count"></span></h3>
+            <p class="what-note" id="sug-lead"></p>
+            <ul class="what-terms" id="sug-list"></ul>
+          </div>
+          <div class="what-list">
+            <h3 class="part-title">Confirmed search terms <span class="what-count" id="own-count"></span></h3>
+            <p class="what-note">The terms sweeps search for, in this order. A new suggestion never changes this list.</p>
+            <p class="what-note">Some sources search only your first few terms. Move a term up or down to change which ones.</p>
+            <ol class="what-terms" id="own-list"></ol>
+            <div class="sponsor-form">
+              <input class="search" id="own-term" type="text" maxlength="80" placeholder="A search term, in any language" aria-label="A search term of your own">
+              <button type="button" id="own-add">Add</button>
+            </div>
+            <span class="reassess-note" id="own-msg" role="status"></span>
+            <p class="what-note">A term runs as you write it, in its own language. A new term goes to the end of the list.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sources settings fold" id="where" aria-labelledby="where-title">
+      <h2 class="fold-head"><button type="button" class="fold-button" id="where-fold" aria-expanded="false" aria-controls="sources" aria-labelledby="where-title" aria-describedby="where-sum"><span class="fold-top"><span class="fold-name" id="where-title">Job ad sources</span></span><span class="fold-sum" id="where-sum"></span></button></h2>
+      <div class="fold-body" id="sources" hidden></div>
+    </section>
+    <section class="sources settings fold" id="sponsors" aria-labelledby="sponsors-title">
+      <h2 class="fold-head"><button type="button" class="fold-button" id="sponsors-fold" aria-expanded="false" aria-controls="sponsors-body" aria-labelledby="sponsors-title" aria-describedby="sponsors-sum"><span class="fold-top"><span class="fold-name" id="sponsors-title">Right to work</span></span><span class="fold-sum" id="sponsors-sum"></span></button></h2>
+      <div class="fold-body" id="sponsors-body" hidden>
+        <p class="view-lead">Where you can legally work. The filter passes over a role in a country you cannot work in, and the Log shows it with that reason. How you would work there is set under Locations.</p>
+        <div class="work-part">
+          <h3 class="part-title">Without a visa</h3>
+          <ul class="work-chips" id="work-free"></ul>
+          <div class="sponsor-form">
+            <input class="search" id="work-free-name" type="text" maxlength="80" list="work-countries" placeholder="A country, or a union such as the EU" aria-label="A country or a union where you may work without a visa">
+            <button type="button" id="work-free-add">Add</button>
+          </div>
+          <span class="reassess-note" id="work-free-msg" role="status"></span>
+        </div>
+        <div class="work-part">
+          <h3 class="part-title">With a visa an employer sponsors</h3>
+          <p class="what-note">A role there is kept when the posting offers sponsorship or the employer is on your list below. A posting that rules sponsorship out is passed over.</p>
+          <ul class="work-chips" id="work-visa"></ul>
+          <div class="sponsor-form">
+            <input class="search" id="work-visa-name" type="text" maxlength="80" list="work-countries" placeholder="A country where you need sponsorship" aria-label="A country where you need sponsorship">
+            <button type="button" id="work-visa-add">Add</button>
+          </div>
+          <span class="reassess-note" id="work-visa-msg" role="status"></span>
+          <datalist id="work-countries"><option value="European Union"></option><option value="Germany"></option><option value="Austria"></option><option value="Switzerland"></option><option value="Netherlands"></option><option value="Ireland"></option><option value="United Kingdom"></option><option value="United States"></option></datalist>
+        </div>
+        <div class="work-part">
+          <h3 class="part-title">Employers that sponsor visas</h3>
+          <p class="view-lead">Your own list: an employer on it counts as one that offers sponsorship in its country. For now the sweep, a reassessment and an add read the United Kingdom's entries alone. A posting that rules sponsorship out is still skipped.</p>
+          <table class="runs-table view-table"><thead><tr><th>Employer</th><th>Country</th><th>Note</th><th>Added</th><th><span class="sr-only">Edit and remove</span></th></tr></thead>
+            <tbody id="sponsor-list"></tbody></table>
+          <div class="sponsor-form">
+            <input class="search" id="sponsor-employer" type="text" maxlength="80" placeholder="Employer" aria-label="Employer">
+            <select id="sponsor-country" aria-label="Country, one of the countries above where you need sponsorship"></select>
+            <input class="search" id="sponsor-note" type="text" maxlength="200" placeholder="Note, for example where you saw it (optional)" aria-label="Note">
+            <button type="button" id="sponsor-add">Add</button>
+            <span class="reassess-note" id="sponsor-msg"></span>
+          </div>
+          <p class="what-note">The country is one of those above where you need sponsorship.</p>
+        </div>
+        <p class="what-note work-box">A remote role counts where the employer hires: one open to anyone in the EU counts as the EU.</p>
+      </div>
+    </section>
+    <section class="sources settings fold" id="locations" aria-labelledby="locations-title">
+      <h2 class="fold-head"><button type="button" class="fold-button" id="locations-fold" aria-expanded="false" aria-controls="locations-body" aria-labelledby="locations-title" aria-describedby="locations-sum"><span class="fold-top"><span class="fold-name" id="locations-title">Locations</span></span><span class="fold-sum" id="locations-sum"></span></button></h2>
+      <div class="fold-body" id="locations-body" hidden>
+        <p class="view-lead">Where and how you want to work. Sweeps search the areas; the cities you prefer and the ones you rule out decide what is kept and how it is scored.</p>
+        <div class="work-part">
+          <h3 class="part-title">Areas</h3>
+          <p class="what-note">Countries and unions from Right to work, each with how you would work there. Sweeps search here; a role outside every area, or in a way of working its area does not allow, is passed over, and the Log shows it with that reason.</p>
+          <ul class="what-terms work-places" id="area-list"></ul>
+          <div class="sponsor-form">
+            <select id="area-name" aria-label="A country or union from Right to work"></select>
+            <select id="area-way" aria-label="How you would work there"><option value="any">On-site, hybrid or remote</option><option value="hybrid">Hybrid or remote</option><option value="remote">Remote only</option></select>
+            <button type="button" id="area-add">Add</button>
+          </div>
+          <p class="what-note" id="area-none" hidden>Every country under Right to work is an area already. To add another, <button type="button" class="reset-link" id="area-to-rights">add it under Right to work</button> first.</p>
+          <span class="reassess-note" id="area-msg" role="status"></span>
+        </div>
+        <div class="work-part">
+          <h3 class="part-title">Cities you prefer</h3>
+          <p class="what-note">A role inside an area but not near these cities counts as a gap, not a drop.</p>
+          <ul class="what-terms work-places" id="city-list"></ul>
+          <p class="work-else"><span>Anywhere else in an area</span><span>Kept, counted as a gap</span></p>
+          <div class="sponsor-form">
+            <input class="search" id="city-name" type="text" maxlength="80" placeholder="A city" aria-label="A city you prefer">
+            <label class="work-around"><input type="checkbox" id="city-around" checked> and about an hour around it</label>
+            <button type="button" id="city-add">Add</button>
+          </div>
+          <span class="reassess-note" id="city-msg" role="status"></span>
+        </div>
+        <div class="work-part">
+          <h3 class="part-title">Ruled out</h3>
+          <p class="what-note">The filter passes over a role here, even inside an area.</p>
+          <ul class="work-chips" id="ruled-list"></ul>
+          <div class="sponsor-form">
+            <input class="search" id="ruled-name" type="text" maxlength="80" placeholder="A city, a region or a country" aria-label="A city, a region or a country to rule out">
+            <button type="button" id="ruled-add">Rule out</button>
+          </div>
+          <span class="reassess-note" id="ruled-msg" role="status"></span>
+        </div>
+        <p class="what-note work-box" id="work-searched" hidden></p>
+      </div>
+    </section>
+    <section class="sources settings fold" id="judge" aria-labelledby="judge-title">
+      <h2 class="fold-head"><button type="button" class="fold-button" id="judge-fold" aria-expanded="false" aria-controls="judge-body" aria-labelledby="judge-title" aria-describedby="judge-tag judge-sum"><span class="fold-top"><span class="fold-name" id="judge-title"></span><span class="fold-tag" id="judge-tag" hidden></span></span><span class="fold-sum" id="judge-sum"></span></button></h2>
+      <div class="fold-body" id="judge-body" hidden></div>
+    </section>
+    <div class="compare" id="compare" hidden></div>
+  </section>
+  <dialog class="over" id="over" aria-labelledby="over-title"></dialog>
+  <section class="runs-view" id="runs-view" hidden>
+    <h2 class="runs-title">Log</h2>
+    <p class="view-lead">Every run: sweeps, reassessments, adds, checks, with Berlin times. Open a run for its digest and the roles it did not add.</p>
+    <div id="runs-table"></div>
+  </section>
+  <section class="sources settings fold schedule" id="schedule" aria-labelledby="schedule-title" hidden>
+    <h2 class="fold-head"><button type="button" class="fold-button" id="schedule-fold" aria-expanded="false" aria-controls="schedule-body" aria-labelledby="schedule-title" aria-describedby="schedule-tag schedule-sum"><span class="fold-top"><span class="fold-name" id="schedule-title">Schedule</span><span class="fold-tag" id="schedule-tag" hidden></span></span><span class="fold-sum" id="schedule-sum"></span></button></h2>
+    <div class="fold-body" id="schedule-body" hidden>
+      <p class="view-lead" id="schedule-lead"></p>
+      <div id="schedule-box"></div>
+      <div id="schedule-foot"></div>
+    </div>
+  </section>
+  <section class="sources settings fold" id="settings" aria-labelledby="settings-title" hidden>
+    <h2 class="fold-head"><button type="button" class="fold-button" id="settings-fold" aria-expanded="false" aria-controls="settings-body" aria-labelledby="settings-title" aria-describedby="settings-tag settings-sum"><span class="fold-top"><span class="fold-name" id="settings-title">AI model</span><span class="fold-tag" id="settings-tag" hidden></span></span><span class="fold-sum" id="settings-sum"></span></button></h2>
+    <div class="fold-body" id="settings-body" hidden></div>
+  </section>
+
+  <div class="list" id="list">
+    <div class="state" id="state">
+      <h2>Waiting for the first sweep</h2>
+      <p>Job Search AI sweeps on the schedule you set in Settings, and writes what it finds straight into this page.</p>
+    </div>
+  </div>
+  <div class="list-more" id="list-more">
+    <div class="list-more-line" id="list-more-line" hidden>
+      <span id="list-more-text" aria-live="polite"></span>
+      <button type="button" id="list-more-btn">Show 100 more</button>
+    </div>
+  </div>
+  </main>
+
+  <footer>
+    <span id="foot-sources"></span>
+    <span id="foot-count"></span>
+  </footer>
+</div>
+
+<script>
+<!-- data: lists -->
+<!-- part: scripts/texts.js -->
+<!-- part: scripts/list.js -->
+<!-- part: scripts/cards.js -->
+<!-- part: scripts/interactions.js -->
+<!-- part: scripts/settings.js -->
+<!-- part: scripts/bulk.js -->
+<!-- part: scripts/runs.js -->
+<!-- part: scripts/runstate.js -->
+<!-- part: scripts/late.js -->
+<!-- part: scripts/checked.js -->
+<!-- part: scripts/live.js -->
+</script>
+
+</body></html>

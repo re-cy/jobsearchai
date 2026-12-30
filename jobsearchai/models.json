@@ -1,0 +1,71 @@
+{
+  "about": "REN-357 (a): the one catalogue of the model choice: the sources in the page's order, the ways to reach each, its models and their eval figures. jobsearchai/models.py reads it and works out what is shown; the page, the demo and the harness take every name and figure from there. A source or a way with \"preview\": true is shown and cannot be chosen; a source with \"readingPreview\": true could not read the sources either (the others read them through Claude). A model's \"id\" is what Claude Code's --model gets; \"alias\" is the older stored name it also answers to; a placeholder has a name only. \"agree\" is the count of answers that agree with the reference, of the eval's \"total\"; \"seconds\" is the median seconds for one sweep's roles.",
+  "figures": "The figures are those of two evals over archived sweeps, the reference Opus 5.5: the filter on 491 candidates (2026-11-15) and the scoring on 281 roles (2026-11-16). Opus's 160 s for the scoring is the median of its eleven score runs' summed wallSeconds, 159.7, which the score table does not show.",
+  "prices": {
+    "read": "2026-11-17",
+    "about": "REN-365 (c): Anthropic's list prices in US dollars per million tokens, without VAT, as its pricing page (platform.claude.com/docs/en/about-claude/pricing) gave them on the day in \"read\": each Claude model's \"prices\" are its base input, its output, its 5-minute cache write and its cache read (a hit or a refresh). \"pricesAbove\" is a second set of the four for a request whose prompt is longer than its \"tokens\", the prompt's length counting every input token, cache reads and cache writes among them (Haiku 5.5). Job Search AI counts its own API calls with them (jobsearchai/apicall.py); a price has at most three decimals. No price is changed without the pricing page, and the day follows a change."
+  },
+  "evals": {
+    "filter": {"total": 491},
+    "score": {"total": 281}
+  },
+  "sources": [
+    {
+      "id": "claude", "name": "Claude", "line": "Anthropic", "preview": false,
+      "ways": [
+        {"id": "plan", "name": "Your Claude plan", "line": "Through Claude Code, no extra cost", "preview": false},
+        {"id": "key", "name": "API key", "line": "Chosen steps pay per use, the rest on your plan", "preview": false}
+      ],
+      "models": [
+        {"id": "claude-opus-5-5", "alias": "opus", "name": "Opus 5.5", "default": true, "reference": true,
+         "filter": {"seconds": 44}, "score": {"seconds": 160},
+         "prices": {"input": 4, "output": 20, "cacheWrite": 5, "cacheRead": 0.20}},
+        {"id": "claude-fable-5-2", "name": "Fable 5.2",
+         "filter": {"agree": 459, "seconds": 48}, "score": {"agree": 244, "seconds": 146},
+         "prices": {"input": 8, "output": 40, "cacheWrite": 10, "cacheRead": 0.20}},
+        {"id": "claude-sonnet-5-5", "alias": "sonnet", "name": "Sonnet 5.5",
+         "filter": {"agree": 465, "seconds": 22}, "score": {"agree": 219, "seconds": 74},
+         "prices": {"input": 2, "output": 10, "cacheWrite": 2.50, "cacheRead": 0.10}},
+        {"id": "claude-haiku-5-5", "name": "Haiku 5.5",
+         "filter": {"agree": 456, "seconds": 36}, "score": {"agree": 230, "seconds": 155},
+         "prices": {"input": 0.10, "output": 0.50, "cacheWrite": 0.125, "cacheRead": 0.01},
+         "pricesAbove": {"tokens": 100000, "input": 0.50, "output": 2.50, "cacheWrite": 0.625, "cacheRead": 0.05}}
+      ]
+    },
+    {
+      "id": "local", "name": "This computer", "line": "Local model", "preview": false,
+      "note": "Runs on this computer through Ollama. No account, no cost per use.",
+      "ways": [
+        {"id": "local", "name": "Ollama on this computer", "line": "Chosen steps run locally, the rest on your Claude plan", "preview": false}
+      ],
+      "models": [
+        {"id": "gemma4:26b", "name": "Gemma 4 (26B)",
+         "filter": {"agree": 419, "seconds": 84}, "score": {"agree": 152, "seconds": 307}},
+        {"id": "gpt-oss:20b", "name": "gpt-oss (20B)",
+         "filter": {"agree": 363, "seconds": 341}, "score": {"agree": 150, "seconds": 1669}},
+        {"id": "ministral-3:14b", "name": "Ministral 3 (14B)",
+         "filter": {"agree": 261, "seconds": 256}, "score": {"agree": 127, "seconds": 1482}}
+      ]
+    },
+    {
+      "id": "chatgpt", "name": "ChatGPT", "line": "OpenAI", "preview": true, "readingPreview": true,
+      "ways": [
+        {"id": "plan", "name": "Your ChatGPT plan", "line": "No extra cost", "preview": true},
+        {"id": "key", "name": "API key", "line": "Pay per use", "preview": true}
+      ],
+      "models": [
+        {"name": "GPT-6 Astra"}, {"name": "GPT-6.1 Sol"}, {"name": "GPT-6.1 Terra"}, {"name": "GPT-6 Luna"}
+      ]
+    },
+    {
+      "id": "gemini", "name": "Gemini", "line": "Google", "preview": true, "readingPreview": true,
+      "ways": [
+        {"id": "plan", "name": "Your Gemini plan", "line": "No extra cost", "preview": true},
+        {"id": "key", "name": "API key", "line": "Pay per use", "preview": true}
+      ],
+      "models": [
+        {"name": "Gemini 4 Carbon"}, {"name": "Gemini 4 Argon"}, {"name": "Gemini 4 Hydrogen"}, {"name": "Gemini 3.8 Flash"}
+      ]
+    }
+  ]
+}

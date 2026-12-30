@@ -1,0 +1,39 @@
+#!/bin/sh
+# githooks/pre-commit: the commit guard's wrapper (brief 111 (a), finding 22). The guard itself is
+# githooks/pre-commit.py (the docs guard of brief 1c, the office guard of brief 30 and the WAL guard
+# of brief 110 (c), moved there unchanged). Git runs a hook through its shell on every platform (Git
+# for Windows ships sh), and the Python that runs the guard is found here, in this order: `git
+# config jobsearchai.python` (set by `server.py init` to the server's own interpreter, and re-set by the
+# server's start when it differs), then python3, python and `py -3`, the first that runs; the old
+# shebang `/usr/bin/env python3` found nothing on a PC whose only Python is python.exe, so every
+# commit of the server failed there and the backup stopped. With no Python found the commit is
+# blocked naming the fix. The guard's exit code is this hook's.
+# REN-570 (d): the guard beside this wrapper, wherever git runs it from: the code's repository (core.hooksPath githooks)
+# or the data folder's (core.hooksPath the code's githooks/ by its full path)
+# (no dirname: a PATH without it must still find the guard)
+case "$0" in */*) here=${0%/*} ;; *) here=. ;; esac
+body="$here/pre-commit.py"
+# runs: a Python 3.7 or later answers the probe with the exit code 37; `true`, a shell script that
+# exits 0, or an older Python does not (the review of brief 111: an exit code, not printed text,
+# since Python on Windows prints a carriage return before the newline).
+runs() { "$@" -c "import sys; sys.exit(37 if sys.version_info[:2] >= (3, 7) else 1)" >/dev/null 2>&1; [ $? -eq 37 ]; }
+py=$(git config --get jobsearchai.python 2>/dev/null)
+if [ -n "$py" ] && runs "$py"; then
+  exec "$py" "$body" "$@"
+fi
+for cand in python3 python; do
+  if command -v "$cand" >/dev/null 2>&1 && runs "$cand"; then
+    exec "$cand" "$body" "$@"
+  fi
+done
+if command -v py >/dev/null 2>&1 && runs py -3; then
+  exec py -3 "$body" "$@"
+fi
+echo "" >&2
+echo "========================================================================" >&2
+echo "  COMMIT BLOCKED -- no Python found to run githooks/pre-commit.py" >&2
+echo "  Tried: git config jobsearchai.python ('$py'), python3, python, py -3." >&2
+echo "  Fix it:  git config jobsearchai.python <the path of a Python 3.7 or later>" >&2
+echo "  or:      <that python> server.py init   (sets jobsearchai.python to the server's interpreter)" >&2
+echo "========================================================================" >&2
+exit 1

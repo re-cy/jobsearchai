@@ -1,0 +1,103 @@
+{
+ "first": [
+  {
+   "key": "birchjobs",
+   "name": "Birchjobs",
+   "address": "https://www.birchjobs.example/jobs",
+   "section": "4.3",
+   "notes": "Birchjobs (birchjobs.example) is an agency's own site and reads without a browser and without a login. The address of a search ends in the role, in lower case with hyphens for spaces, as `/jobs/widget-manager` does. The list shows no posting date: screen on title before opening a posting. A result's link leads to the posting on the same site."
+  },
+  {
+   "key": "cedarjobs",
+   "name": "Cedarjobs",
+   "address": "https://cedarjobs.example/jobs",
+   "section": "4.3",
+   "notes": "Cedarjobs (cedarjobs.example) lists startup jobs and reads without a login. Load `/role/<role>/<city>`, both in lower case with hyphens for spaces, once for each preferred city, page 1 at least."
+  },
+  {
+   "key": "heathgigs",
+   "name": "Heathgigs",
+   "address": "https://www.heathgigs.example/projekte",
+   "section": "4.4",
+   "notes": "Heathgigs (heathgigs.example) is a market for freelance projects. Load https://www.heathgigs.example/projekte?query=<term> (spaces as +), one term a load, nothing typed. The plain page carries title, poster, city and a created date, and a result's link leads to the project on the same site."
+  },
+  {
+   "key": "islegigs",
+   "name": "Islegigs",
+   "address": "https://www.islegigs.example/list/jobs",
+   "section": "4.4",
+   "notes": "Islegigs (islegigs.example) is a market for freelance projects whose list is drawn by scripts; the JSON it loads comes from https://www.islegigs.example/rest/projects whose body is the term and a page number from 0. Each project carries its title, place and first publication date. No login is needed."
+  },
+  {
+   "key": "jadegigs",
+   "name": "Jadegigs",
+   "address": "https://www.jadegigs.example/en/jobsearch/job-offers",
+   "section": "4.4",
+   "notes": "Jadegigs (jadegigs.example) is an agency for contract work. Load https://www.jadegigs.example/en/jobsearch/job-offers/p/1?q=<term> (spaces as %20) and go on with p/2, p/3. Each result carries its title, contract type, place and date, but no client name."
+  }
+ ],
+ "notes": {
+  "amberjobs": "- **Amberjobs** (`amberjobs.example`) — *a made-up site of the tests.* Go to `/list-1/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Amberjobs, once more in short:** `https://amberjobs.example/list-1/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "birchjobs": "- **Birchjobs** (`birchjobs.example`) — *a made-up site of the tests.* Go to `/list-2/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Birchjobs, once more in short:** `https://birchjobs.example/list-2/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "cedarjobs": "- **Cedarjobs** (`cedarjobs.example`) — *a made-up site of the tests.* Go to `/list-3/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Cedarjobs, once more in short:** `https://cedarjobs.example/list-3/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "dunejobs": "- **Dunejobs** (`dunejobs.example`) — *a made-up site of the tests.* Go to `/list-4/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Dunejobs, once more in short:** `https://dunejobs.example/list-4/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "emberjobs": "- **Emberjobs** (`emberjobs.example`) — *a made-up site of the tests.* Go to `/list-5/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Emberjobs, once more in short:** `https://emberjobs.example/list-5/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "fernjobs": "- **Fernjobs** (`app.fernjobs.example`) — *a made-up site of the tests.* Go to `/list-6/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Fernjobs, once more in short:** `https://app.fernjobs.example/list-6/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "grovejobs": "- **Grovejobs** (`grovejobs.example`) — *a made-up site of the tests.* Go to `/list-7/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Grovejobs, once more in short:** `https://grovejobs.example/list-7/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "heathgigs": "- **Heathgigs** (`heathgigs.example`) — *a made-up site of the tests.* Go to `/list-8/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Heathgigs, once more in short:** `https://heathgigs.example/list-8/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "islegigs": "- **Islegigs** (`islegigs.example`) — *a made-up site of the tests.* Go to `/list-9/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Islegigs, once more in short:** `https://islegigs.example/list-9/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first.",
+  "jadegigs": "- **Jadegigs** (`jadegigs.example`) — *a made-up site of the tests.* Go to `/list-10/`, not to the front page, and take the links beside the titles in one extra call. It gives no posting date, so the four-week cutoff applies to what the posting itself says.\n\n  **Screen it on title and teaser.** Its search is wider than its titles: a third of a page is of another kind of work. Those are left out without a full read, as on every site whose search matches words anywhere in a posting.\n\n**Jadegigs, once more in short:** `https://jadegigs.example/list-10/`, one load a sweep, nothing typed. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first. A result's link leads to the employer's own page; where it leads to another job site, the employer's page is looked for first."
+ },
+ "examples": [
+  {
+   "key": "amberjobs",
+   "name": "Amberjobs",
+   "section": "4.3"
+  },
+  {
+   "key": "birchjobs",
+   "name": "Birchjobs",
+   "section": "4.3"
+  },
+  {
+   "key": "cedarjobs",
+   "name": "Cedarjobs",
+   "section": "4.3"
+  },
+  {
+   "key": "dunejobs",
+   "name": "Dunejobs",
+   "section": "4.3"
+  },
+  {
+   "key": "emberjobs",
+   "name": "Emberjobs",
+   "section": "4.3"
+  },
+  {
+   "key": "fernjobs",
+   "name": "Fernjobs",
+   "section": "4.3"
+  },
+  {
+   "key": "grovejobs",
+   "name": "Grovejobs",
+   "section": "4.3"
+  },
+  {
+   "key": "heathgigs",
+   "name": "Heathgigs",
+   "section": "4.4"
+  },
+  {
+   "key": "islegigs",
+   "name": "Islegigs",
+   "section": "4.4"
+  },
+  {
+   "key": "jadegigs",
+   "name": "Jadegigs",
+   "section": "4.4"
+  }
+ ]
+}

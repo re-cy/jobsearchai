@@ -1,0 +1,7 @@
+# Brief 111 (d), finding 24: line endings are the repository's, not the machine's. Every text
+# file is LF in the working tree on every platform (Python writes \r\n on Windows without
+# newline=, and with core.autocrlf false a PC would commit CRLF files the Mac rewrites LF, a
+# whole-file diff per row between the machines); the databases are binary.
+* text=auto eol=lf
+joblist.db binary
+*.db binary

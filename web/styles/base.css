@@ -1,0 +1,169 @@
+  /* REN-535 (d): the three fonts from the project (the server's /fonts/, from web/fonts/; the demo's page has them beside it) */
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Archivo-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Archivo-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Archivo-Bold.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/IBMPlexMono-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); }
+  :root {
+    --paper:        #F1F0F6;
+    --surface:      #F8F8FA;
+    --surface-2:    #E3E4EA;
+    --ink:          #17181F;
+    --ink-2:        #4A4C5A;
+    --ink-3:        #62647A;     /* 4.5:1 or more on the cards and the page's grey */
+    --line:         #D3D4DE;
+    --line-soft:    #E2E3EA;
+    --iris:         #4B3F94;
+    --iris-soft:    #EAE7F5;
+    --iris-ink:     #362C6E;
+    --go:           #1D6F4B;
+    --go-soft:      #DCEDE3;
+    --hold:         #8A5B0F;
+    --hold-soft:    #F3E7CF;
+    --off:          #6B6D7E;
+    --stripe-pursue:     var(--go);
+    --stripe-borderline: #C8851C;    /* 3.08:1 against white */
+    --stripe-skip:       #C0392B;
+    --focus:        #4B3F94;
+    --on-accent:    #FFFFFF;
+    --int:          #1C5BAA;
+    --danger:       #B42318;
+    /* 3:1 or more against white */
+    --card:         #FFFFFF;
+    --ctl-line:     #80869A;
+    --placeholder:  #6B6D7E;
+    --score-ground: #EEF1F6;
+    --int-ground:   #E4EEFB;
+    --iris-soft-2:  #DAD5EE;
+    --go-soft-2:    #CBE5D6;
+    --hold-soft-2:  #F1E2C2;
+    /* the band's ground, text (4.5:1 or more), line, accent and tones */
+    --band:         #2E2766;
+    --band-ink:     #FFFFFF;
+    --band-ink-2:   #D6D2F3;
+    --band-line:    #554C93;
+    --band-accent:  #C9C1FF;
+    --band-go:      #8EDBB1;
+    --band-hold:    #F4C76B;
+    --band-danger:  #FF9C92;
+    --band-btn:     #FFFFFF;
+    --band-pane:    #393272;
+    --band-btn-ink: #4B3F94;
+
+    --r-sm: 6px;
+    --r-md: 8px;
+    --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Archivo", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #131419;
+      --surface:    #1B1C23;
+      --surface-2:  #24262F;
+      --ink:        #ECECF1;
+      --ink-2:      #B3B4C2;
+      --ink-3:      #83849A;
+      --line:       #2E303B;
+      --line-soft:  #262831;
+      --iris:       #A99CF0;
+      --iris-soft:  #262341;
+      --iris-ink:   #C6BCFF;
+      --go:         #6BC79A;
+      --go-soft:    #17301F;
+      --hold:       #D9A353;
+      --hold-soft:  #33260F;
+      --off:        #8A8C9E;
+      --stripe-borderline: #E3A23B;
+      --stripe-skip:       #EF6F61;
+      --focus:      #A99CF0;
+      --on-accent:  #14131F;
+      --int:        #8AB4F8;
+      --danger:     #F2766A;
+      --card:         #1B1C23;
+      --ctl-line:     #7C8096;
+      --placeholder:  #9A9CB0;
+      --score-ground: #242A36;
+      --int-ground:   #1C2A40;
+      --iris-soft-2:  #322E57;
+      --go-soft-2:    #1F4029;
+      --hold-soft-2:  #453414;
+      --band:         #231D4F;
+      --band-btn:     #ECEAF8;
+      --band-pane:    #2D2660;
+      --band-btn-ink: #2E2766;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #131419;
+    --surface:    #1B1C23;
+    --surface-2:  #24262F;
+    --ink:        #ECECF1;
+    --ink-2:      #B3B4C2;
+    --ink-3:      #83849A;
+    --line:       #2E303B;
+    --line-soft:  #262831;
+    --iris:       #A99CF0;
+    --iris-soft:  #262341;
+    --iris-ink:   #C6BCFF;
+    --go:         #6BC79A;
+    --go-soft:    #17301F;
+    --hold:       #D9A353;
+    --hold-soft:  #33260F;
+    --off:        #8A8C9E;
+    --stripe-borderline: #E3A23B;
+    --stripe-skip:       #EF6F61;
+    --focus:      #A99CF0;
+    --on-accent:  #14131F;
+    --int:        #8AB4F8;
+    --danger:     #F2766A;
+    --card:         #1B1C23;
+    --ctl-line:     #7C8096;
+    --placeholder:  #9A9CB0;
+    --score-ground: #242A36;
+    --int-ground:   #1C2A40;
+    --iris-soft-2:  #322E57;
+    --go-soft-2:    #1F4029;
+    --hold-soft-2:  #453414;
+    --band:         #231D4F;
+    --band-btn:     #ECEAF8;
+    --band-pane:    #2D2660;
+    --band-btn-ink: #2E2766;
+  }
+
+  /* the page's tokens again, for what the band draws on the page's grounds (the menu, the tab in force) */
+  :root {
+    --p-ink: var(--ink); --p-ink-2: var(--ink-2); --p-ink-3: var(--ink-3); --p-line: var(--line); --p-line-soft: var(--line-soft);
+    --p-surface: var(--surface); --p-surface-2: var(--surface-2); --p-iris: var(--iris); --p-go: var(--go); --p-hold: var(--hold);
+    --p-off: var(--off); --p-focus: var(--focus);
+  }
+
+  * { box-sizing: border-box; }
+  /* the scroll bar's room kept, so nothing moves */
+  html { scrollbar-gutter: stable; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; }
+  [hidden]:not([hidden=until-found i]) { display: none !important; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 20px 72px;
+  }
+

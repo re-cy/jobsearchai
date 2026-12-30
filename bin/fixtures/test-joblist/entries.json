@@ -1,0 +1,71 @@
+{
+  "fixture-applied": {
+    "company": "Fixture GmbH",
+    "role": "Produktmanager KI",
+    "url": "https://example.invalid/jobs/applied",
+    "source": "Lambdajobs",
+    "location": "Berlin",
+    "employment": "permanent",
+    "family": "product",
+    "status": "applied",
+    "statusAt": "2026-10-02T09:00:00Z",
+    "note": "keep this note",
+    "foundAt": "2026-10-01",
+    "cap": 7, "sen": 7, "nar": 7, "int": 6, "verdict": "pursue",
+    "summary": "A fixture entry the searcher has applied to; a run's write must not change its status or note."
+  },
+  "fixture-scored": {
+    "company": "Scored AG",
+    "role": "Senior Product Manager",
+    "url": "https://example.invalid/jobs/scored",
+    "source": "Sigmajobs",
+    "location": "München",
+    "employment": "permanent",
+    "family": "product",
+    "status": "new",
+    "foundAt": "2026-10-02",
+    "cap": 6, "sen": 7, "nar": 8, "int": 5, "verdict": "borderline",
+    "summary": "A scored fixture entry; the reassess case moves its cap up by one."
+  },
+  "fixture-url": {
+    "company": "Url Ltd",
+    "role": "Product Owner",
+    "url": "https://example.invalid/jobs/reused",
+    "source": "career page",
+    "location": "Hamburg",
+    "employment": "permanent",
+    "family": "operations",
+    "status": "new",
+    "foundAt": "2026-10-03",
+    "cap": 5, "sen": 6, "nar": 6, "int": 5, "verdict": "borderline",
+    "summary": "A fixture entry whose URL the add case tries again; the dashboard case edits it."
+  },
+  "fixture-dropped": {
+    "company": "Dropped KG",
+    "role": "Head of Product",
+    "url": "https://example.invalid/jobs/dropped",
+    "source": "Lambdajobs",
+    "location": "Köln",
+    "employment": "permanent",
+    "family": "product",
+    "status": "dropped",
+    "statusAt": "2026-09-21T10:00:00Z",
+    "note": "no fit, too junior",
+    "lossReason": "scope",
+    "foundAt": "2026-09-20",
+    "cap": 4, "sen": 5, "nar": 4, "int": 3, "verdict": "skip",
+    "summary": "A dropped fixture entry with a note, the kind preflight reads for calibration."
+  },
+  "fixture-umlaut": {
+    "company": "Ärzte & Söhne GmbH",
+    "role": "Produktmanager für Ärzte",
+    "url": "https://example.invalid/jobs/umlaut",
+    "source": "aggregators",
+    "location": "Düsseldorf",
+    "employment": "permanent",
+    "family": "design",
+    "status": "new",
+    "foundAt": "2026-10-04",
+    "summary": "A fixture entry with umlauts in company, role and location."
+  }
+}

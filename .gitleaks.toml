@@ -1,0 +1,16 @@
+# gitleaks over the code's tree, beside bin/leakcheck.py: its default rules, and these exemptions only, each an exact line
+# pattern with its reason (the commit hook runs it as gitleaks git --staged, where it is installed)
+title = "jobsearchai"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "a SQL upsert of the token counts (cache_create_tokens=excluded.cache_create_tokens): a column's name, no secret"
+regexTarget = "line"
+regexes = ['''cache_create_tokens=excluded\.cache_create_tokens''']
+
+[[allowlists]]
+description = "the guard's case of a made-up stray secret, written into a scratch file by a format string: no value in the line"
+regexTarget = "line"
+regexes = ['''"the token %s\\n" % stray''']

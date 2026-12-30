@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/.config/jobsearchai)",
+      "Read(~/.config/jobsearchai/**)",
+      "Edit(~/.config/jobsearchai)",
+      "Edit(~/.config/jobsearchai/**)",
+      "Read(~/AppData/Roaming/jobsearchai)",
+      "Read(~/AppData/Roaming/jobsearchai/**)",
+      "Edit(~/AppData/Roaming/jobsearchai)",
+      "Edit(~/AppData/Roaming/jobsearchai/**)",
+      "Read(~/.config/jobscout)",
+      "Read(~/.config/jobscout/**)",
+      "Edit(~/.config/jobscout)",
+      "Edit(~/.config/jobscout/**)",
+      "Read(~/AppData/Roaming/jobscout)",
+      "Read(~/AppData/Roaming/jobscout/**)",
+      "Edit(~/AppData/Roaming/jobscout)",
+      "Edit(~/AppData/Roaming/jobscout/**)",
+      "Read(/.secret)",
+      "Edit(/.secret)",
+      "Read(/.notify.json)",
+      "Edit(/.notify.json)"
+    ]
+  }
+}

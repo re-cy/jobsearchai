@@ -1,0 +1,134 @@
+  /* REN-577 (f): served on its own and loaded the first time the setup or the profile card is shown.
+     REN-575: the setup on the Job list, the judging profile's card, the draft and the comparison, Start over */
+  .setup-alone :is(#readout, .toolbar, .bulkhead, #list, #list-more, #foot-count), .comparing > :is(.fold, .view-lead) { display: none; }
+  .setup-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 6px 0 0; font-family: var(--display); font-size: 22px; font-weight: 600; outline: none; }
+  .setup { margin: 0 0 20px; }
+  /* REN-577 (c), (d): one per screen: how far it has come, what to do, Back and Next */
+  .setup-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+  .setup-of { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-2); }
+  .setup-back-note { font-size: 12px; color: var(--ink-3); }
+  .setup-bar { display: flex; gap: 4px; margin: 8px 0 2px; }
+  .setup-seg { flex: 1 1 0; height: 5px; border-radius: 3px; background: var(--line); }
+  .setup-seg[data-seg="done"] { background: var(--go); }
+  .setup-seg[data-seg="now"] { background: var(--iris); }
+  .setup-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .setup-foot-right { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; margin-left: auto; }
+  .setup-foot-right .what-note { margin: 0; }
+  .setup-tag { margin: 8px 0 0; }
+  .tick { vertical-align: -2px; color: var(--go); }
+  button.act.chip-x { padding: 2px 7px; line-height: 1.2; }
+  .setup-terms { list-style: none; margin: 10px 0 0; padding: 0; }
+  .setup-term { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .setup-term-name { font-weight: 600; }
+  .setup-numbered { margin: 10px 0 0; padding-left: 20px; font-size: 14px; }
+  .setup-numbered li { margin: 4px 0 0; }
+  .setup-ready { list-style: none; margin: 12px 0 0; padding: 0; }
+  .setup-ready-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .setup-ready-mark { flex: 0 0 18px; color: var(--ink-3); }
+  .setup-ready-name { flex: 1 1 180px; font-weight: 600; }
+  .setup-ready-sum { flex: 2 1 220px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .setup-ready-line .act { margin-left: auto; }
+  .setup-block { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+  .setup-block :is(h3, h4) { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  .setup-block p { margin: 4px 0 0; overflow-wrap: anywhere; }
+  .setup-block + .setup-block { margin-top: 14px; }
+  .setup-block .settings-card:disabled { cursor: default; background: none; color: var(--ink-2); }
+  /* a button of these parts: .primary the one to press next, .danger what deletes, .back a link's look */
+  button.act { font: inherit; font-size: 13px; padding: 5px 12px; cursor: pointer; border: 1px solid var(--ctl-line); border-radius: var(--r-md); background: var(--card); color: var(--ink); }
+  button.act.primary { border-color: var(--iris); background: var(--iris); color: var(--on-accent); font-weight: 600; }
+  button.act.danger { border-color: var(--danger); color: var(--danger); }
+  button.act.danger-full { border-color: var(--danger); background: var(--danger); color: var(--on-accent); font-weight: 600; }
+  button.act.back { padding: 4px 0; border: 0; background: none; color: var(--iris); }
+  button.act:disabled { opacity: 0.55; cursor: default; }
+  .say { margin: 8px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+  .say[data-tone="ok"] { color: var(--go); }
+  .say[data-tone="warn"] { color: var(--hold); }
+  .ask { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--danger); border-radius: var(--r-md); }
+  .ask p { margin: 0; }
+  .judge-part { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .judge-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+  .judge-part p { margin: 6px 0 0; }
+  .judge-numbers { font-size: 13px; font-weight: 600; }
+  /* REN-594: the Verdict's caps, a switch a line, its count at the right */
+  .caps { margin: 10px 0 4px; }
+  .cap-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .cap-what { flex: 1 1 18em; }
+  .cap-what label { cursor: pointer; }
+  .cap-count { color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
+  .cap-line .what-note { flex-basis: 100%; margin: 2px 0 0; }
+  .cap-years { width: 4em; padding: 2px 4px; border: 1px solid var(--ctl-line); border-radius: var(--r-md); background: var(--card); color: var(--ink); font: inherit; }
+  .judge-label { display: block; margin: 10px 0 4px; font-size: 13px; font-weight: 600; }
+  .setup .what-text, #judge-part-cv .what-text { height: 14em; }
+  .judge-part .what-text { font-family: var(--mono); font-size: 12.5px; }
+  .judge-foot { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .judge-foot > div { flex: 1 1 260px; }
+  .judge-over { text-align: right; }
+  /* the profile's text, drawn lightly */
+  .md-table, .compare-table { width: 100%; margin: 8px 0 0; border-collapse: collapse; }
+  :is(.md-table, .compare-table) :is(th, td) { padding: 6px 10px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .draft-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; }
+  .draft-tile { padding: 10px 12px; font-size: 13px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+  .draft-tile b { display: block; font-size: 14px; }
+  .compare-table { table-layout: fixed; }
+  .compare-table thead th { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .compare-table thead th:is(:first-child, :last-child) { width: 15%; }
+  .compare-table .md { margin: 0; font-size: 13px; }
+  .over { max-width: 520px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); color: var(--ink); font-size: 14px; }
+  .over::backdrop { background: rgba(23, 24, 31, 0.5); }
+  .over h2 { margin: 0; font-family: var(--display); font-size: 19px; }
+  .over h3 { margin: 14px 0 0; font-size: 14px; }
+  .over ul { margin: 4px 0 0; padding-left: 20px; }
+  /* REN-581 (A, B): the CV's drop zone, dashed until a file is dragged over it, then the accent's own line and tint */
+  .cv-drop { margin: 10px 0 0; padding: 18px 14px; text-align: center; border: 2px dashed var(--ctl-line); border-radius: var(--r-md); background: var(--surface); }
+  .cv-drop[data-over="true"] { border-style: solid; border-color: var(--iris); background: color-mix(in srgb, var(--iris) 8%, var(--surface)); }
+  .cv-drop-arrow { width: 26px; height: 26px; color: var(--ink-3); }
+  .cv-drop[data-over="true"] .cv-drop-arrow { color: var(--iris); }
+  .cv-drop-say { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
+  .cv-drop .what-note { margin: 2px 0 0; }
+  .cv-paste-line { margin: 8px 0 0; }
+  button.act.linkish { padding: 0; border: 0; background: none; color: var(--iris); font-size: inherit; text-decoration: underline; }
+  /* REN-581 (C): step 3 while the terms are suggested: the box, its spinner, and the list's place held by grey lines */
+  .setup-busy { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: color-mix(in srgb, var(--iris) 6%, var(--surface)); }
+  .setup-busy p { margin: 0; }
+  .setup-busy p + p { margin-top: 2px; }
+  .spinner { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 2px; border: 2px solid var(--line); border-top-color: var(--iris); border-radius: 50%; animation: setup-spin 0.9s linear infinite; }
+  @keyframes setup-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  .setup-again { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }   /* REN-581 (D): the thin rule above New suggestions */
+  .setup-terms-waiting { margin-top: 12px; }
+  .setup-term-blank { height: 12px; margin: 10px 0; border-radius: 3px; background: var(--line); }
+  .setup-term-blank:nth-child(2) { width: 72%; }
+  .setup-term-blank:nth-child(3) { width: 54%; }
+  /* REN-581 (E, F): step 4 as one list, a place a line, with its way of working and its visa */
+  .where-list { list-style: none; margin: 10px 0 0; padding: 0; }
+  /* REN-584 (f): a line and the form on one grid of the same columns, the selects in the form's style and Remove as wide
+     as Add, so that the selects of the lines and of the form stand under one another */
+  .where-place, .setup-block .where-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 7.5em; align-items: center; gap: 6px 8px; }
+  .where-place { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .where-place-name { font-weight: 600; overflow-wrap: anywhere; }
+  .setup-block .where-form { margin-top: 12px; }
+  .where-form .search { min-width: 0; }
+  .where-place select { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--ctl-line); border-radius: var(--r-md);
+    background: var(--card); color: var(--ink); max-width: 100%; }
+  .where-place select:disabled { opacity: 0.45; cursor: default; }
+  :is(.where-place, .where-form) button.act { width: 100%; padding: 4px 12px; line-height: inherit; }
+  /* each heading of the further options directly above its own field, with clear space before the next one */
+  .setup-more h3 { margin-top: 18px; }
+  .setup-more h3:first-child { margin-top: 10px; }
+  .setup-more { padding-top: 10px; border-top: 1px solid var(--line); }
+  @media (max-width: 720px) {
+    .setup-ready-line .act { margin-left: 28px; }
+    /* the name or the field with its button on one line, each select whole on a line of its own below them */
+    .where-place, .setup-block .where-form { grid-template-columns: minmax(0, 1fr) 7.5em; }
+    :is(.where-place-name, .where-form .search) { grid-row: 1; grid-column: 1; }
+    :is(.where-place, .where-form) button.act { grid-row: 1; grid-column: 2; }
+    :is(.where-place, .where-form) select { grid-column: 1 / -1; width: 100%; }
+    .judge-over { text-align: left; }
+    .draft-tiles { grid-template-columns: 1fr; }
+    /* a part a block, each cell under its column's name */
+    .compare-table thead { display: none; }
+    .compare-table :is(tbody, tr, th, td) { display: block; border: 0; }
+    .compare-table { display: block; }
+    .compare-table tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .compare-table td::before { content: attr(data-th); display: block; font-size: 12px; color: var(--ink-2); }
+  }

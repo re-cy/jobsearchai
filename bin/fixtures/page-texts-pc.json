@@ -1,0 +1,15 @@
+{
+  "loopStaleHtml": "<b>The {loop} has stopped</b> (last tick {time}). No sweep or alarm starts on its own until the server is restarted. <b>To fix it:</b> restart the PC, or sign out of Windows and in again. The banner goes away once the {loop} ticks again.",
+  "staleHtml": "<b>No sweep recorded today.</b> The last run was {last}. If the PC was asleep at the sweep's time the run is <b>pending, not lost</b>: the server starts it when the PC next wakes, the same day before 20:00. If it still hasn't run well after waking, check the schedule block of /api/health, or press Run sweep now.",
+  "eveningLoggedOutHtml": "<b>The next sweep will fail:</b> Claude Code is logged out (evening check, {day} {time}). Log in from a terminal window: <code>claude</code>, then <code>/login</code>. Then run the check again.",
+  "lostContactHtml": "<b>Lost contact with the sweep server at {time}.</b> The job list below is as it was then, and edits will not save until it is back. This page reconnects on its own. If it is not running, start it with <code>python server.py serve</code> in {folder}.",
+  "cantReachBodyHtml": "Start it with <code>python server.py serve</code> in {folder}, then this page reconnects on its own.",
+  "settingsMachineTitle": "This PC",
+  "settingsBackupLocal": "Your job list is kept on this PC with its full history. The guide shows how to add an online backup.",
+  "settingsUpdateHtml": "An update is available: {n} changes. Run <code>python server.py update</code> in a terminal window.",
+  "settingsVersionOneHtml": "An update is available: 1 new version. Run <code>python server.py update</code> in a terminal window.",
+  "settingsVersionsHtml": "An update is available: {n} new versions. Run <code>python server.py update</code> in a terminal window.",
+  "settingsCheckFailsHtml": "The check for updates has not worked {since}. Run <code>python server.py update</code> in a terminal window to see why.",
+  "setupLoginHtml": "Not logged in? Open a terminal window, type <code>claude</code>, then <code>/login</code>.",
+  "scheduleStepNote": "Around each time, at a random moment up to 20 minutes before or after it. At most two sweeps a day. Your PC must be awake."
+}

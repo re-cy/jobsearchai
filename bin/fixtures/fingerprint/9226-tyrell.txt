@@ -1,0 +1,5 @@
+open-application-research-and-widgets
+open-application-gadget-technologies
+open-application-production-and-cog-chain
+open-application-customer-experience
+open-application-products-and-gizmos

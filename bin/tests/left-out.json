@@ -1,0 +1,47 @@
+{
+ "files": {
+  "bin/tests/test_demo.py": "the cases of a demo of the page, which is not here",
+  "bin/tests/test_demo_settings.py": "the case of the demo's Settings view",
+  "bin/tests/demo_once.py": "the demo built once in a run, for its cases",
+  "bin/tests/test_release.py": "the cases of the tool that sends a version to this repository, which is not here",
+  "bin/tests/test_private.py": "cases that hold documents, names and folders of the private repository, and so would show them"
+ },
+ "cases": {
+  "demo-no-network": "A demo of the page, built from made-up data, belongs to the private repository. The case held: the built page asks no server and names no other host.",
+  "demo-leak-check": "A demo of the page, built from made-up data, belongs to the private repository. The case held: no site is written that holds a private text.",
+  "demo-records": "A demo of the page, built from made-up data, belongs to the private repository. The case held: its entries and notifications are what the server would draw.",
+  "demo-replay": "A demo of the page, built from made-up data, belongs to the private repository. The case held: the recorded sweep replays to its end.",
+  "demo-candidate": "A demo of the page, built from made-up data, belongs to the private repository. The case held: the person in it is invented and says so.",
+  "demo-publish-files": "A demo of the page, built from made-up data, belongs to the private repository. The case held: exactly the built files are published.",
+  "demo-publish-noindex": "A demo of the page, built from made-up data, belongs to the private repository. The case held: the published page asks not to be indexed.",
+  "demo-publish-leak": "A demo of the page, built from made-up data, belongs to the private repository. The case held: a planted leak stops the publishing.",
+  "demo-publish-identity": "A demo of the page, built from made-up data, belongs to the private repository. The case held: its commits carry no person's name or address.",
+  "demo-publish-remote-guard": "A demo of the page, built from made-up data, belongs to the private repository. The case held: it is sent to its own repository only.",
+  "demo-publish-no-change": "A demo of the page, built from made-up data, belongs to the private repository. The case held: a second run without a change makes no commit.",
+  "demo-phone-push": "A demo of the page, built from made-up data, belongs to the private repository. The case held: the notifications are drawn in a phone's frame.",
+  "demo-publish-same-minute": "A demo of the page, built from made-up data, belongs to the private repository. The case held: two runs on one commit give the same bytes.",
+  "demo-no-digest": "A demo of the page, built from made-up data, belongs to the private repository. The case held: it shows no digest.",
+  "demo-from-parts": "A demo of the page, built from made-up data, belongs to the private repository. The case held: it is built from the page's own parts.",
+  "demo-settings": "A demo of the page, built from made-up data, belongs to the private repository. The case held: its Settings view takes a choice and no key.",
+  "demo-models": "A demo of the page, built from made-up data, belongs to the private repository. The case held: its status bar names the models.",
+  "release": "The tool that sends a version here belongs to the private repository. The case held: a version is one checked commit that ran on the owner's server first.",
+  "release-public": "The tool that sends a version here belongs to the private repository. The case held: nothing private is in this repository, and the list of what is left out is true.",
+  "claude-md-text": "It holds a text of the private repository. The case held: CLAUDE.md changes in commits of its own only, and .claude/settings.json holds deny rules alone.",
+  "operations-archived": "It holds a text of the private repository. The case held: the document on running the server stays under 2,000 lines, without records of old builds.",
+  "rename-terms": "It holds a text of the private repository. The case held: no file uses a word the project gave up when it was renamed.",
+  "owner-unnamed": "It holds a text of the private repository. The case held: no prompt, rule or page names the owner.",
+  "sources-named": "It holds a text of the private repository. The case held: the core names none of the owner's own job sites.",
+  "leak-exempt-in": "It holds a text of the private repository. The case held: the leak check passes over the name of a Windows registry key in its own place only.",
+  "cv-folder-unnamed": "It holds a text of the private repository. The case held: no file names the folder of the owner's CV templates.",
+  "readme-restore": "It holds a text of the private repository. The case held: the steps to restore the server from its backup work as written.",
+  "playbook-before": "It holds a text of the private repository. The case held: cutting the owner's playbook into the rules and a profile changed no word of it."
+ },
+ "parts": {
+  "bin/tests/README.md": "the numbered catalogue of the cases, with the history of each",
+  "bin/make_demo.py": "the demo's builder",
+  "bin/publish_demo.py": "the demo's publisher",
+  "bin/fill_cv.py": "a tool that fills the owner's CV templates",
+  "README.md: To restart in place": "the private README tells how to restart the server",
+  "bin/fixtures/demo-probe.js": "the demo's page run whole, for its cases"
+ }
+}
